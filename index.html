@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEICO | INFORME ESTRATÉGICO FERIA DE MONTERÍA 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;600;700&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --red:      #C62828;
+            --red-b:    #EF5350;
+            --red-d:    #7B0000;
+            --vino:     #4A0E0E;
+            --blush:    #FFEBEE;
+            --pink:     #FFCDD2;
+            --white:    #FFFFFF;
+            --off:      #FAFAFA;
+            --bg:       #F6F0EF;
+            --dark:     #1A0A0A;
+            --body:     #3D2424;
+            --muted:    #8C6060;
+            --border:   rgba(198,40,40,0.12);
+            --meico:    #1A3A8F;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Barlow', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+        /* ═══ NAV ═══ */
+        nav {
+            position: sticky; top: 0; z-index: 9000;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(16px);
+            border-bottom: 3px solid var(--red);
+            padding: 0 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            height: 72px;
+            box-shadow: 0 4px 30px rgba(198,40,40,0.1);
+        }
+        .nav-logos {
+            display: flex; align-items: center; gap: 12px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 6px 16px;
+            border: 1.5px solid rgba(198,40,40,0.1);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        }
+        .nav-logo-pill {
+            display: flex; align-items: center; justify-content: center;
+            height: 44px; padding: 0 8px;
+        }
+        .nav-logo-img { height: 32px; width: auto; object-fit: contain; display: block; }
+        .nav-logo-x {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1rem; font-weight: 900;
+            color: var(--red); opacity: 0.4; line-height: 1;
+        }
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .nav-divider { width: 1px; height: 32px; background: var(--border); }
+        .nav-campaign { display: flex; flex-direction: column; }
+        .nav-camp-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.95rem; font-weight: 800;
+            color: var(--red); letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .nav-camp-sub {
+            font-size: 0.62rem; color: var(--muted);
+            letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+        }
+        .nav-pills { display: flex; gap: 6px; }
+        .pill {
+            background: none; border: 1.5px solid #DDD;
+            padding: 7px 16px; border-radius: 30px;
+            cursor: pointer; font-weight: 700; font-size: 0.7rem;
+            letter-spacing: 1px; text-transform: uppercase;
+            transition: all 0.25s; color: var(--body); font-family: 'Barlow', sans-serif;
+            text-decoration: none; display: inline-flex; align-items: center;
+        }
+        .pill.active, .pill:hover {
+            background: var(--red); color: white; border-color: var(--red);
+            box-shadow: 0 4px 15px rgba(198,40,40,0.3);
+        }
+
+        /* ═══ HERO ═══ */
+        .hero {
+            min-height: 94vh;
+            display: flex; flex-direction: row;
+            align-items: stretch;
+            padding: 0;
+            background: linear-gradient(160deg, var(--vino) 0%, var(--red-d) 40%, var(--red) 78%, var(--red-b) 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero-logos-panel {
+            position: relative; z-index: 2;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background: #fff;
+            width: 38%; min-width: 320px;
+            padding: 40px 36px;
+            box-shadow: 6px 0 48px rgba(0,0,0,0.22);
+            gap: 0;
+        }
+        .hero-logos-panel .hl-meico {
+            padding: 16px 0 8px;
+            display: flex; align-items: center; justify-content: center;
+            width: 100%;
+        }
+        .hero-logos-panel .hl-meico img {
+            width: 160px; max-width: 100%; height: auto; display: block; margin: 0 auto;
+        }
+        .hero-logos-panel .hl-sep {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 2rem; font-weight: 900;
+            color: var(--red); opacity: 0.28; line-height: 1;
+            margin: 20px 0; text-align: center;
+        }
+        .hero-logos-panel .hl-divider {
+            width: 60px; height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(198,40,40,0.25), transparent);
+            margin: 8px auto;
+        }
+        .hero-logos-panel .hl-tag {
+            margin-top: 28px;
+            background: var(--blush);
+            border: 1.5px solid var(--pink);
+            border-radius: 12px;
+            padding: 14px 20px;
+            text-align: center;
+            width: 100%;
+        }
+        .hero-logos-panel .hl-tag-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.1rem; font-weight: 900;
+            color: var(--red); letter-spacing: 2px; text-transform: uppercase;
+        }
+        .hero-logos-panel .hl-tag-sub {
+            font-size: 0.72rem; color: var(--muted); font-weight: 600;
+            letter-spacing: 1px; text-transform: uppercase; margin-top: 4px;
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            display: flex; flex-direction: column;
+            align-items: flex-start; justify-content: center;
+            flex: 1; padding: 80px 6% 120px;
+            overflow: hidden;
+        }
+        .hero-content::before {
+            content: '';
+            position: absolute; inset: 0; z-index: 0;
+            background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+        }
+        .hero-content > * { position: relative; z-index: 1; }
+        .hero-dot-pattern {
+            position: absolute; inset: 0; opacity: 0.04;
+            background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.28);
+            padding: 8px 22px; border-radius: 50px;
+            color: white; font-size: 0.72rem; font-weight: 700;
+            letter-spacing: 3px; text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+        .hero h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(3rem, 8vw, 7.5rem);
+            font-weight: 900; color: white;
+            text-transform: uppercase; line-height: 0.9;
+            letter-spacing: -2px; margin-bottom: 8px;
+        }
+        .hero h1 em { font-style: normal; color: rgba(255,210,210,0.85); }
+        .hero-sub {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.9rem); font-weight: 600;
+            color: rgba(255,255,255,0.7); text-transform: uppercase;
+            letter-spacing: 8px; margin-bottom: 32px;
+        }
+        .hero-desc {
+            max-width: 600px; font-size: 1.05rem;
+            color: rgba(255,255,255,0.8); line-height: 1.8;
+            font-weight: 300; margin-bottom: 50px;
+        }
+        .hero-kpis {
+            display: flex; gap: 16px; flex-wrap: wrap;
+        }
+        .hero-kpi {
+            background: rgba(255,255,255,0.11);
+            border: 1px solid rgba(255,255,255,0.22);
+            backdrop-filter: blur(8px);
+            padding: 20px 28px; border-radius: 18px; color: white; text-align: center;
+            min-width: 110px;
+        }
+        .hero-kpi-val {
+            display: block;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 3.2rem; font-weight: 900; line-height: 1;
+        }
+        .hero-kpi-lab {
+            font-size: 0.6rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.68; margin-top: 5px;
+        }
+        .hero-scroll {
+            position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+            color: rgba(255,255,255,0.45); font-size: 0.65rem;
+            letter-spacing: 3px; text-transform: uppercase;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            animation: bounce 2.2s infinite;
+        }
+
+        /* ═══ LAYOUTS ═══ */
+        .wrap { max-width: 1340px; margin: 0 auto; padding: 0 24px; }
+        .sec-head { text-align: center; padding: 70px 0 44px; }
+        .eyebrow {
+            display: inline-block; font-size: 0.68rem; font-weight: 800;
+            letter-spacing: 5px; text-transform: uppercase;
+            color: var(--red); margin-bottom: 12px;
+        }
+        .sec-h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(2rem, 4.5vw, 3.8rem); font-weight: 900;
+            color: var(--vino); letter-spacing: -1px; line-height: 1; margin-bottom: 14px;
+        }
+        .sec-lead {
+            max-width: 680px; margin: 0 auto;
+            font-size: 1rem; color: var(--muted); line-height: 1.7;
+        }
+
+        /* ═══ EXEC SUMMARY ═══ */
+        .exec-section { background: white; padding: 0 0 80px; }
+        .exec-card {
+            display: grid; grid-template-columns: 1.15fr 1fr;
+            gap: 48px; align-items: start;
+            background: var(--off); border-radius: 28px;
+            padding: 52px 56px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 60px rgba(198,40,40,0.07);
+        }
+        .exec-text h3 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 2.1rem; font-weight: 900;
+            color: var(--vino); margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        .exec-text p {
+            font-size: 0.95rem; color: var(--body); line-height: 1.8; margin-bottom: 16px;
+        }
+        .exec-highlight {
+            background: linear-gradient(135deg, var(--vino), var(--red));
+            color: white; border-radius: 16px; padding: 22px 28px;
+            margin-top: 24px;
+        }
+        .exec-highlight p { color: rgba(255,255,255,0.88); font-size: 0.9rem; margin: 0; }
+        .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .kpi-box {
+            background: white; border-radius: 18px; padding: 22px 20px;
+            border: 1.5px solid var(--border);
+            box-shadow: 0 4px 20px rgba(198,40,40,0.06);
+            text-align: center;
+        }
+        .kpi-box-val {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 2.8rem; font-weight: 900; color: var(--red); line-height: 1;
+        }
+        .kpi-box-lab {
+            font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1.5px; color: var(--muted); margin-top: 6px;
+        }
+        .kpi-box-sub {
+            font-size: 0.78rem; color: var(--body); margin-top: 4px;
+        }
+
+        /* ═══ PDV SECTION ═══ */
+        .pdv-section { background: var(--bg); padding: 0 0 80px; }
+        .pdv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+        .pdv-card {
+            background: white; border-radius: 22px; overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 30px rgba(198,40,40,0.07);
+            transition: transform 0.3s;
+        }
+        .pdv-card:hover { transform: translateY(-5px); }
+        .pdv-card-head {
+            background: linear-gradient(135deg, var(--vino), var(--red));
+            padding: 22px 26px; color: white;
+            display: flex; align-items: center; gap: 14px;
+        }
+        .pdv-icon {
+            width: 42px; height: 42px; border-radius: 11px;
+            background: rgba(255,255,255,0.18);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+        }
+        .pdv-card-head h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.3rem; font-weight: 800;
+        }
+        .pdv-card-head span {
+            font-size: 0.65rem; opacity: 0.75; letter-spacing: 1px; text-transform: uppercase;
+        }
+        .pdv-body { padding: 26px; }
+        .mini-kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 26px; }
+        .mini-kpi {
+            text-align: center; background: var(--blush); border-radius: 12px; padding: 14px 8px;
+        }
+        .mini-kpi-val {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.8rem; font-weight: 900; color: var(--red); line-height: 1;
+        }
+        .mini-kpi-lab {
+            font-size: 0.56rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; color: var(--muted); margin-top: 4px;
+        }
+        .obs-row {
+            display: flex; align-items: flex-start; gap: 10px;
+            font-size: 0.82rem; color: var(--body); line-height: 1.6;
+            padding-top: 14px; border-top: 1px solid var(--border);
+        }
+        .obs-row i { color: var(--red); margin-top: 3px; font-size: 0.75rem; }
+
+        /* ═══ CHARTS SECTION ═══ */
+        .charts-section { background: white; padding: 0 0 80px; }
+        .tl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+        .chart-wrap {
+            background: var(--off); border-radius: 22px; padding: 32px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 25px rgba(198,40,40,0.06);
+        }
+        .chart-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.3rem; font-weight: 800; color: var(--vino);
+            margin-bottom: 6px;
+        }
+        .chart-sub { font-size: 0.75rem; color: var(--muted); margin-bottom: 20px; }
+        canvas { max-width: 100%; }
+
+        /* ═══ PREMIOS SECTION ═══ */
+        .premios-section { background: var(--bg); padding: 0 0 80px; }
+        .prod-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+        }
+        .prod-card {
+            background: white; border-radius: 20px; padding: 26px 20px;
+            text-align: center; border: 1.5px solid var(--border);
+            box-shadow: 0 5px 20px rgba(198,40,40,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .prod-card:hover { transform: translateY(-5px); box-shadow: 0 12px 35px rgba(198,40,40,0.13); }
+        .prod-icon {
+            width: 60px; height: 60px; margin: 0 auto 14px;
+            background: linear-gradient(135deg, var(--blush), var(--pink));
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem;
+        }
+        .prod-name {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.1rem; font-weight: 800; color: var(--vino);
+            margin-bottom: 8px;
+        }
+        .prod-qty {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 2.5rem; font-weight: 900; color: var(--red); line-height: 1;
+        }
+        .prod-qty-lab {
+            font-size: 0.6rem; color: var(--muted); font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* ═══ GALERÍA ═══ */
+        .carousel-section { background: white; padding: 0 0 80px; }
+        .gallery-count {
+            text-align: center; margin-bottom: 16px;
+            font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--muted);
+        }
+        .carousel-outer {
+            position: relative; overflow: hidden;
+            border-radius: 0; margin: 0;
+        }
+        .carousel-track {
+            display: flex; gap: 16px; padding: 10px 24px;
+            overflow-x: auto; scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .carousel-track::-webkit-scrollbar { display: none; }
+        .carousel-item {
+            flex: 0 0 calc(25% - 12px);
+            scroll-snap-align: start;
+            border-radius: 16px; overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer; position: relative;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.14);
+            border: 2px solid transparent;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .carousel-item:hover { border-color: var(--red); transform: translateY(-4px); }
+        .carousel-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            display: block; transition: transform 0.5s;
+        }
+        .carousel-item:hover img { transform: scale(1.07); }
+        .carousel-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(74,14,14,0.8) 0%, transparent 55%);
+            opacity: 0; transition: opacity 0.3s;
+            display: flex; align-items: flex-end; padding: 14px;
+        }
+        .carousel-item:hover .carousel-overlay { opacity: 1; }
+        .carousel-overlay span {
+            font-size: 0.68rem; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase; color: white;
+        }
+        .carousel-nav-row {
+            display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 24px;
+        }
+        .car-btn {
+            width: 46px; height: 46px; border-radius: 50%; border: none;
+            background: var(--red); color: white; cursor: pointer; font-size: 1.1rem;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 16px rgba(198,40,40,0.3); transition: background 0.2s, transform 0.2s;
+        }
+        .car-btn:hover { background: var(--vino); transform: scale(1.1); }
+        .carousel-dots { display: flex; gap: 8px; }
+        .carousel-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #D0B0B0; cursor: pointer; transition: all 0.3s;
+        }
+        .carousel-dot.active { background: var(--red); width: 24px; border-radius: 4px; }
+
+        /* ═══ LIGHTBOX ═══ */
+        .lightbox {
+            position: fixed; inset: 0; z-index: 99999;
+            background: rgba(10,0,0,0.95);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .lightbox.open { opacity: 1; pointer-events: all; }
+        .lb-img-wrap {
+            max-width: 88vw; max-height: 88vh; position: relative;
+        }
+        .lb-img-wrap img {
+            max-width: 88vw; max-height: 88vh;
+            border-radius: 14px; display: block;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+        }
+        .lb-close {
+            position: absolute; top: 22px; right: 26px;
+            color: rgba(255,255,255,0.7); font-size: 2.2rem;
+            cursor: pointer; line-height: 1; transition: color 0.2s;
+        }
+        .lb-close:hover { color: white; }
+        .lb-nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(198,40,40,0.7); color: white; border: none;
+            cursor: pointer; width: 48px; height: 48px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; transition: background 0.2s;
+        }
+        .lb-nav-btn:hover { background: var(--red); }
+        .lb-prev { left: -68px; }
+        .lb-next { right: -68px; }
+        .lb-counter {
+            position: absolute; bottom: -36px; left: 50%; transform: translateX(-50%);
+            font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 2px;
+        }
+
+        /* ═══ INSIGHTS ═══ */
+        .ins-section { background: var(--bg); padding: 0 0 80px; }
+        .ins-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+        .ins-card {
+            background: white; border-radius: 20px; padding: 30px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 25px rgba(198,40,40,0.07);
+            position: relative; overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .ins-card:hover { transform: translateY(-4px); }
+        .ins-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 4px; background: linear-gradient(90deg, var(--red), var(--red-b));
+        }
+        .ins-icon {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--red), var(--vino));
+            border-radius: 13px; display: flex; align-items: center;
+            justify-content: center; font-size: 1.4rem; color: white;
+            margin-bottom: 16px;
+        }
+        .ins-card h4 {
+            font-family: 'Barlow Condensed', sans-serif; font-size: 1.35rem;
+            font-weight: 800; color: var(--vino); margin-bottom: 9px;
+        }
+        .ins-card p { font-size: 0.88rem; color: var(--body); line-height: 1.6; }
+        .ins-pct {
+            display: block; margin-top: 12px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 2.8rem; font-weight: 900; color: var(--red); line-height: 1;
+        }
+        .ins-pct-lab { font-size: 0.62rem; font-weight: 700; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+
+        /* ═══ RECOMENDACIONES ═══ */
+        .reco-section { background: white; padding: 0 0 100px; }
+        .reco-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+        .reco-card {
+            background: var(--off); border-radius: 22px; padding: 32px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(198,40,40,0.06);
+        }
+        .reco-num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 3.5rem; font-weight: 900;
+            color: var(--pink); line-height: 1; margin-bottom: 12px;
+        }
+        .reco-card h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.3rem; font-weight: 800; color: var(--vino);
+            margin-bottom: 10px;
+        }
+        .reco-card p { font-size: 0.86rem; color: var(--body); line-height: 1.7; }
+        .reco-tag {
+            display: inline-block; margin-top: 14px;
+            background: var(--blush); color: var(--red);
+            font-size: 0.62rem; font-weight: 800; letter-spacing: 2px;
+            text-transform: uppercase; padding: 5px 12px; border-radius: 20px;
+        }
+
+        /* ═══ TABLA RESUMEN ═══ */
+        .table-section { background: var(--bg); padding: 0 0 80px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 30px rgba(198,40,40,0.08); }
+        thead { background: linear-gradient(135deg, var(--vino), var(--red)); color: white; }
+        thead th { padding: 16px 20px; text-align: left; font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        tbody tr { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+        tbody tr:hover { background: var(--blush); }
+        tbody td { padding: 14px 20px; font-size: 0.87rem; color: var(--body); }
+        tbody td:first-child { font-weight: 700; color: var(--vino); }
+        .td-num { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 900; color: var(--red); }
+        .tfoot-row td { background: var(--blush); font-weight: 800; color: var(--vino); border-top: 2px solid var(--pink); }
+
+        /* ═══ PROMOTORAS ═══ */
+        .fm-section { background: white; padding: 0 0 80px; }
+        .fm-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+        .fm-card {
+            background: var(--off); border-radius: 18px; padding: 26px 20px;
+            text-align: center; border: 1px solid var(--border);
+            transition: transform 0.3s;
+        }
+        .fm-card:hover { transform: translateY(-4px); }
+        .fm-avatar {
+            width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 12px;
+            background: linear-gradient(135deg, var(--red), var(--vino));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; color: white;
+        }
+        .fm-name {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1rem; font-weight: 800; color: var(--vino);
+            margin-bottom: 4px;
+        }
+        .fm-pdv { font-size: 0.72rem; color: var(--muted); margin-bottom: 14px; font-weight: 600; }
+        .fm-stat {
+            background: var(--blush); border-radius: 10px; padding: 10px;
+        }
+        .fm-stat-val {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.7rem; font-weight: 900; color: var(--red); line-height: 1;
+        }
+        .fm-stat-lab { font-size: 0.58rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* ═══ FOOTER ═══ */
+        footer {
+            background: var(--dark); padding: 60px 5% 40px;
+            color: rgba(255,255,255,0.6);
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: repeat(4,1fr);
+            gap: 40px; margin-bottom: 48px;
+        }
+        .footer-logo img { height: 36px; width: auto; margin-bottom: 14px; }
+        .footer-logo p { font-size: 0.82rem; line-height: 1.7; }
+        .footer-col h5 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.85rem; font-weight: 900;
+            color: white; letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .footer-col li { list-style: none; font-size: 0.78rem; margin-bottom: 8px; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 28px; text-align: center; font-size: 0.74rem;
+        }
+        .footer-bottom span { color: var(--red); }
+
+        /* ═══ ANIMATIONS ═══ */
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+        @keyframes fD { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: none; } }
+
+        /* ═══ RESPONSIVE ═══ */
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; }
+            .hero-logos-panel { width: 100%; min-width: 0; padding: 32px 20px; }
+            .exec-card { grid-template-columns: 1fr; }
+            .pdv-grid { grid-template-columns: 1fr; }
+            .tl-grid { grid-template-columns: 1fr; }
+            .ins-grid { grid-template-columns: 1fr 1fr; }
+            .reco-grid { grid-template-columns: 1fr 1fr; }
+            .prod-grid { grid-template-columns: repeat(2,1fr); }
+            .footer-grid { grid-template-columns: repeat(2,1fr); }
+            .fm-grid { grid-template-columns: repeat(2,1fr); }
+            .carousel-item { flex: 0 0 calc(50% - 8px); }
+        }
+        @media (max-width: 600px) {
+            .ins-grid, .reco-grid, .kpi-grid { grid-template-columns: 1fr; }
+            .prod-grid { grid-template-columns: repeat(2,1fr); }
+            .fm-grid { grid-template-columns: 1fr 1fr; }
+            .nav-pills { display: none; }
+            .carousel-item { flex: 0 0 calc(80% - 8px); }
+        }
+
+        @keyframes lbspin { to { transform:translate(-50%,-50%) rotate(360deg); } }
+
+        @media(max-width:640px) { .gal-thumb { flex:0 0 calc(33.33% - 6px); } }
+
+
+        /* === CARRUSEL GALERIA FULL === */
+        .gal-section { background:#111; padding:80px 0; }
+        .gal-inner { max-width:960px; margin:0 auto; padding:0 24px; }
+        .gal-drive-btn {
+            display:inline-flex; align-items:center; gap:9px;
+            background:var(--red); color:#fff;
+            padding:12px 26px; border-radius:8px; text-decoration:none;
+            font-weight:700; font-size:.85rem; letter-spacing:.04em;
+            transition:background .2s; box-shadow:0 4px 14px rgba(198,40,40,.35);
+        }
+        .gal-drive-btn:hover { background:var(--vino); }
+        .gal-section .eyebrow { color:rgba(255,255,255,.5); }
+        .gal-section .sec-h2 { color:#fff; }
+        .gal-section .sec-lead { color:rgba(255,255,255,.6); }
+        .gal-meta { font-size:.78rem; color:rgba(255,255,255,.4); font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-top:10px; }
+
+        /* imagen principal centrada — adaptable a cualquier orientación */
+        .gal-hero {
+            position:relative; width:100%; background:#0a0a0a;
+            border-radius:16px; overflow:hidden;
+            height: clamp(420px, 62vh, 640px);
+            box-shadow:0 20px 60px rgba(0,0,0,.6);
+            margin:36px 0 16px;
+            cursor:zoom-in;
+            display:flex; align-items:center; justify-content:center;
+        }
+        .gal-hero-bg {
+            position:absolute; inset:0; z-index:0;
+            background-size:cover; background-position:center;
+            filter:blur(38px) brightness(.45) saturate(1.2);
+            transform:scale(1.15);
+            transition:background-image .4s ease;
+        }
+        .gal-hero img {
+            position:relative; z-index:1;
+            max-width:100%; max-height:100%;
+            width:auto; height:auto;
+            object-fit:contain; display:block;
+            transition:opacity .35s;
+            box-shadow:0 8px 30px rgba(0,0,0,.45);
+        }
+        .gal-hero-caption {
+            position:absolute; bottom:16px; left:16px; z-index:2;
+            background:rgba(0,0,0,.65); backdrop-filter:blur(10px);
+            color:#fff; font-size:.78rem; font-weight:700;
+            padding:8px 16px; border-radius:20px;
+            letter-spacing:.05em;
+            border:1px solid rgba(255,255,255,.08);
+        }
+        .gal-hero-counter {
+            position:absolute; top:16px; right:16px; z-index:3;
+            background:rgba(0,0,0,.55); color:#fff;
+            font-size:.72rem; font-weight:800;
+            padding:4px 14px; border-radius:20px; letter-spacing:.06em;
+            backdrop-filter:blur(4px);
+        }
+        .gal-hero-nav {
+            position:absolute; top:50%; transform:translateY(-50%); z-index:3;
+            background:rgba(255,255,255,.15); border:none; color:#fff;
+            width:52px; height:52px; border-radius:50%;
+            font-size:1.8rem; cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            transition:background .2s; backdrop-filter:blur(6px);
+        }
+        .gal-hero-nav:hover { background:var(--red); }
+        .gal-prev { left:16px; } .gal-next { right:16px; }
+        .gal-spinner {
+            position:absolute; top:50%; left:50%; z-index:3;
+            transform:translate(-50%,-50%);
+            width:48px; height:48px;
+            border:3px solid rgba(255,255,255,.1);
+            border-top-color:var(--red);
+            border-radius:50%; animation:galspin .8s linear infinite;
+            pointer-events:none;
+        }
+        @keyframes galspin { to { transform:translate(-50%,-50%) rotate(360deg); } }
+
+        /* tira miniaturas */
+        .gal-strip {
+            display:flex; gap:8px;
+            overflow-x:auto; padding-bottom:6px;
+            scrollbar-width:none;
+        }
+        .gal-strip::-webkit-scrollbar { display:none; }
+        .gal-thumb {
+            flex:0 0 calc(10% - 8px);
+            aspect-ratio:1/1; border-radius:8px; overflow:hidden;
+            cursor:pointer; border:2px solid transparent;
+            transition:border-color .2s, transform .2s;
+            background:#333; opacity:.6; transition:opacity .2s, border-color .2s, transform .2s;
+        }
+        .gal-thumb.active { border-color:var(--red); opacity:1; transform:scale(1.06); }
+        .gal-thumb:hover { opacity:1; border-color:rgba(198,40,40,.6); }
+        .gal-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+
+        /* Lightbox */
+        .galb { display:none; position:fixed; inset:0; background:rgba(0,0,0,.96); z-index:9999; align-items:center; justify-content:center; flex-direction:column; }
+        .galb.open { display:flex; }
+        .galb-img { max-width:90vw; max-height:85vh; border-radius:10px; object-fit:contain; box-shadow:0 8px 60px rgba(0,0,0,.7); transition:opacity .3s; }
+        .galb-close { position:fixed; top:18px; right:22px; background:rgba(255,255,255,.1); border:none; color:#fff; width:44px; height:44px; border-radius:50%; font-size:1.5rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; z-index:10000; }
+        .galb-close:hover { background:var(--red); }
+        .galb-nav { position:fixed; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.1); border:none; color:#fff; width:54px; height:54px; border-radius:50%; font-size:1.7rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; z-index:10000; }
+        .galb-nav:hover { background:var(--red); }
+        .galb-prev { left:14px; } .galb-next { right:14px; }
+        .galb-info { margin-top:16px; text-align:center; }
+        .galb-cap { color:rgba(255,255,255,.9); font-size:.9rem; font-weight:700; letter-spacing:.05em; }
+        .galb-cnt { color:rgba(255,255,255,.4); font-size:.78rem; margin-top:4px; }
+        .galb-link { margin-top:12px; display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.1); color:#fff; padding:8px 18px; border-radius:6px; text-decoration:none; font-size:.78rem; font-weight:700; transition:background .2s; }
+        .galb-link:hover { background:var(--red); }
+        @media(max-width:640px){ .gal-thumb { flex:0 0 calc(20% - 7px); } }
+
+    </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+    <div class="nav-logos"><span style="font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--vino);">MEICO &middot; Feria de Montería 2026</span></div>
+    <div class="nav-right">
+        <div class="nav-campaign">
+            <span class="nav-camp-title">Feria de Montería 2026</span>
+            <span class="nav-camp-sub">Montería · 11 – 14 Jun</span>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-pills">
+            <a class="pill active" href="#resumen">Resumen</a>
+            <a class="pill" href="#pdv">PDV</a>
+            <a class="pill" href="#ventas">Ventas</a>
+            <a class="pill" href="#voz">Voz</a>
+            <a class="pill" href="#galeria">Galería</a>
+            <a class="pill" href="#insights">Insights</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+    <div class="hero-logos-panel">
+        <div class="hl-meico">
+            
+        </div>
+        
+        <div class="hl-divider"></div>
+        <div style="text-align:center;margin-top:12px;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;color:var(--red);letter-spacing:2px;">MEICO</div>
+            <div style="font-size:0.7rem;color:var(--muted);font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-top:4px;">Costeño · Moelia · Vinos</div>
+        </div>
+        <div class="hl-tag" style="margin-top:28px;">
+            <div class="hl-tag-title">Feria de Montería 2026</div>
+            <div class="hl-tag-sub">Montería · 11 – 14 Jun</div>
+        </div>
+        <div class="hl-tag" style="margin-top:12px;background:var(--vino);border-color:rgba(255,255,255,0.1);">
+            <div class="hl-tag-title" style="color:white;">Activación Comercial</div>
+            <div class="hl-tag-sub" style="color:rgba(255,255,255,0.6);">4 días · 6 PDVs activos</div>
+        </div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-dot-pattern"></div>
+        <div class="hero-badge">
+            <i class="fas fa-map-marker-alt"></i>
+            Informe de Campo — Montería, Córdoba
+        </div>
+        <h1><em>Feria de</em><br>Montería</h1>
+        <p class="hero-sub">Portafolio MEICO · 2026</p>
+        <p class="hero-desc">
+            Reporte estratégico de la activación comercial en cadenas Éxito, SAO y Bevgo durante la Feria de Montería 2026. 4 jornadas de operación, 6 PDVs cubiertos, 3 promotoras en piso con degustación activa de Aguardiente Costeño, vinos Moelia, Terra Vega, Lambrusco Botticello y Doña Paula.
+        </p>
+        <div class="hero-kpis">
+            <div class="hero-kpi">
+                <span class="hero-kpi-val">78</span>
+                <div class="hero-kpi-lab">Unidades<br>vendidas</div>
+            </div>
+            <div class="hero-kpi">
+                <span class="hero-kpi-val">475</span>
+                <div class="hero-kpi-lab">Impactos<br>logrados</div>
+            </div>
+            <div class="hero-kpi">
+                <span class="hero-kpi-val">323</span>
+                <div class="hero-kpi-lab">Degustaciones<br>entregadas</div>
+            </div>
+            <div class="hero-kpi">
+                <span class="hero-kpi-val">6</span>
+                <div class="hero-kpi-lab">PDVs<br>cubiertos</div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Desliza</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ RESUMEN EJECUTIVO ═══ -->
+<section class="exec-section" id="resumen">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="eyebrow">Resumen Ejecutivo</span>
+            <h2 class="sec-h2">Resultados Generales<br>Feria de Montería</h2>
+            <p class="sec-lead">Consolidado de 4 días de activación comercial (11 – 14 Jun 2026) del portafolio MEICO en cadenas Éxito, SAO y Bevgo de Montería.</p>
+        </div>
+        <div class="exec-card">
+            <div class="exec-text">
+                <h3>Activación Sólida con Liderazgo de Moelia Rose, Mucho Más y Aguardiente Costeño 375 ml</h3>
+                <p>La activación de la Feria de Montería 2026 registró <strong>78 unidades vendidas</strong>, <strong>475 impactos</strong> al consumidor y <strong>323 degustaciones</strong> entregadas en cuatro jornadas continuas. El día 12 de junio fue el más productivo con 34 unidades, impulsado por la alta rotación en Bevgo Places y Éxito Norte Montería.</p>
+                <p><strong>Moelia Rose</strong> y <strong>Mucho Más</strong> lideraron el portafolio empatadas con 20 unidades cada una (25.6% del volumen total), seguidas por <strong>Aguardiente Costeño 375 ml</strong> con 17 unidades (21.8%). <strong>Bevgo Places</strong> fue el PDV con mayor volumen acumulado (33 unidades), mientras que <strong>Éxito Norte Montería</strong> registró la mayor cobertura con 154 impactos.</p>
+                <p>Se levantaron <strong>126 encuestas de voz del consumidor</strong> (51 sobre Aguardiente Costeño + 75 sobre el portafolio de vinos), entregándose <strong>83 obsequios</strong> durante la activación. <strong>Moelia</strong> es la marca más mencionada como preferida en el segmento vinos (32% de los encuestados).</p>
+                <div class="exec-highlight">
+                    <p><strong>Observación de campo:</strong> El día 11 de junio fue de apertura suave (3 unidades) con flujo limitado en los PDVs, contrastando con el repunte fuerte del 12 de junio (34 unidades). El día 13 mostró una caída técnica (9 unidades) que se recuperó completamente el 14 con 32 unidades. Patrón de venta concentrada en jueves y sábado de feria.</p>
+                </div>
+            </div>
+            <div>
+                <div class="kpi-grid">
+                    <div class="kpi-box">
+                        <div class="kpi-box-val">78</div>
+                        <div class="kpi-box-lab">Unidades vendidas</div>
+                        <div class="kpi-box-sub">4 días · 6 PDVs</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-box-val">475</div>
+                        <div class="kpi-box-lab">Impactos al consumidor</div>
+                        <div class="kpi-box-sub">Promedio 119/día</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-box-val">323</div>
+                        <div class="kpi-box-lab">Degustaciones entregadas</div>
+                        <div class="kpi-box-sub">68% de conversión muestra</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-box-val">126</div>
+                        <div class="kpi-box-lab">Encuestas levantadas</div>
+                        <div class="kpi-box-sub">51 Costeño · 75 Vinos</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-box-val">83</div>
+                        <div class="kpi-box-lab">Obsequios entregados</div>
+                        <div class="kpi-box-sub">Activación premium</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-box-val">33</div>
+                        <div class="kpi-box-lab">Bevgo Places — top PDV</div>
+                        <div class="kpi-box-sub">42% del volumen total</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ PDV SECTION ═══ -->
+<section class="pdv-section" id="pdv">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="eyebrow">Puntos de Venta</span>
+            <h2 class="sec-h2">Desempeño por PDV</h2>
+            <p class="sec-lead">Resultados individuales de los 6 puntos de venta activados en cadenas Éxito, SAO y Bevgo durante la Feria de Montería 2026.</p>
+        </div>
+        <div class="pdv-grid">
+
+            <div class="pdv-card">
+                <div class="pdv-card-head">
+                    <div class="pdv-icon"><i class="fas fa-store"></i></div>
+                    <div>
+                        <h4>BEVGO PLACES</h4>
+                        <span>Promotora: Erika Patricia Paez Hernández · Top PDV en ventas</span>
+                    </div>
+                </div>
+                <div class="pdv-body">
+                    <div class="mini-kpis">
+                        <div class="mini-kpi"><div class="mini-kpi-val">33</div><div class="mini-kpi-lab">Unidades</div></div>
+                        <div class="mini-kpi"><div class="mini-kpi-val">80</div><div class="mini-kpi-lab">Impactos</div></div>
+                        <div class="mini-kpi"><div class="mini-kpi-val">62</div><div class="mini-kpi-lab">Degustaciones</div></div>
+                    </div>
+                    <div class="obs-row"><i class="fas fa-star" style="color:#F9A825;"></i><span>Mejor PDV del canal en volumen de ventas (42% del total). Mix sólido entre Mucho Más (20 uds), Moelia Brut (6 uds) y Moelia Rose (2 uds). Operó 4 días continuos con alta receptividad del consumidor de coctelería y vinos espumosos.</span></div>
+                </div>
+            </div>
+
+            <div class="pdv-card">
+                <div class="pdv-card-head">
+                    <div class="pdv-icon"><i class="fas fa-store"></i></div>
+                    <div>
+                        <h4>SAO 310 BUENAVISTA</h4>
+                        <span>Promotora: Paola Mass · Segundo en volumen</span>
+                    </div>
+                </div>
+                <div class="pdv-body">
+                    <div class="mini-kpis">
+                        <div class="mini-kpi"><div class="mini-kpi-val">20</div><div class="mini-kpi-lab">Unidades</div></div>
+                        <div class="mini-kpi"><div class="mini-kpi-val">100</div><div class="mini-kpi-lab">Impactos</div></div>
+                        <div class="mini-kpi"><div class="mini-kpi-val">40</div><div class="mini-kpi-lab">Degustaciones</div></div>
+                    </div>
+                    <div class="obs-row"><i class="fas fa-circle"></i><span>Moelia Rose como producto estrella con 13 unidades vendidas en el punto. Buen mix con Terra Vega Merlot (4 uds) y Aguardiente Costeño 750 ml. Cobertura sostenida durante los 4 días.</span></div>
+                </div>
+            </div>
+
+            <div class="pdv-card">
+                <div class="pdv-card-head">
+                    <div class="pdv-icon"><i class="fas fa-store"></i></div>
+                    <div>
+                        <h4>ÉXITO NORTE MONTERÍA</h4>
+                        <span>Promotora asignada · Líder en cobertura</span>
+                    </div>
+                </div>
+                <div class="pdv-body">
+                    <div class="mini-kpis">
+                        <div class="mini-kpi"><div class="mini-kpi-val">19</div><div class="mini-kpi-lab">Unidades</div></div>
+                        <div class="mini-kpi"><div class="mini-kpi-val">154</div><div class="mini-kpi-lab">Impactos</div></div>
+                        <div class="mini-kpi"><div class="mini-kpi-val">125</div><div class="mini-kpi-lab">Degustaciones</div></div>
+                    </div>
+                    <div class="obs-row"><i class="fas fa-bullseye" style="color:#1565C0;"></i><span>El PDV con mayor cobertura del canal: 154 impactos y 125 degustaciones (38.7% del total). Aguardiente Costeño 375 ml fue dominante con 16 unidades vendidas. Alta entrega de obsequios (36 ítems).</span></div>
+                </div>
+            </div>
+
+            <div class="pdv-card">
+                <div class="pdv-card-head">
+                    <div class="pdv-icon"><i class="fas fa-store"></i></div>
+                    <div>
+                        <h4>ÉXITO ALAMEDA DEL SINÚ</h4>
+                        <span>Promotora: Karen Scith Calderin González</span>
+                    </div>
+                </div>
+                <div class="pdv-body">
+                    <div class="mini-kpis">
+                        <div class="mini-kpi"><div class="mini-kpi-val">1</div><div class="mini-kpi-lab">Unidades</div></div>
+                        <div class="mini-kpi"><div class="mini-kpi-val">70</div><div class="mini-kpi-lab">Impactos</div></div>
+                        <div class="mini-kpi"><div class="mini-kpi-val">50</div><div class="mini-kpi-lab">Degustaciones</div></div>
+                    </div>
+                    <div class="obs-row"><i class="fas fa-exclamation-circle" style="color:#E65100;"></i><span>Alto volumen de impactos y degustaciones (70 y 50), pero baja conversión a venta (1 unidad). PDV con perfil de consumidor que se interesa por probar pero compra en otro momento. Oportunidad para ajustar el guión de cierre.</span></div>
+                </div>
+            </div>
+
+            <div class="pdv-card">
+                <div class="pdv-card-head">
+                    <div class="pdv-icon"><i class="fas fa-store"></i></div>
+                    <div>
+                        <h4>SAO CIRCUNVALAR</h4>
+                        <span>Promotora asignada · Activación día 14</span>
+                    </div>
+                </div>
+                <div class="pdv-body">
+                    <div class="mini-kpis">
+                        <div class="mini-kpi"><div class="mini-kpi-val">4</div><div class="mini-kpi-lab">Unidades</div></div>
+                        <div class="mini-kpi"><div class="mini-kpi-val">48</div><div class="mini-kpi-lab">Impactos</div></div>
+                        <div class="mini-kpi"><div class="mini-kpi-val">38</div><div class="mini-kpi-lab">Degustaciones</div></div>
+                    </div>
+                    <div class="obs-row"><i class="fas fa-info-circle" style="color:#1565C0;"></i><span>Activación únicamente el sábado 14 de junio. En una jornada logró 4 ventas de Moelia Rose y 48 impactos. Excelente desempeño dado el tiempo limitado de operación.</span></div>
+                </div>
+            </div>
+
+            <div class="pdv-card">
+                <div class="pdv-card-head">
+                    <div class="pdv-icon"><i class="fas fa-store"></i></div>
+                    <div>
+                        <h4>BEVGO CASTELLANA</h4>
+                        <span>Promotora asignada · Activación parcial</span>
+                    </div>
+                </div>
+                <div class="pdv-body">
+                    <div class="mini-kpis">
+                        <div class="mini-kpi"><div class="mini-kpi-val">1</div><div class="mini-kpi-lab">Unidades</div></div>
+                        <div class="mini-kpi"><div class="mini-kpi-val">23</div><div class="mini-kpi-lab">Impactos</div></div>
+                        <div class="mini-kpi"><div class="mini-kpi-val">8</div><div class="mini-kpi-lab">Degustaciones</div></div>
+                    </div>
+                    <div class="obs-row"><i class="fas fa-circle"></i><span>PDV con cobertura limitada (días 11 y 13). Una venta de Aguardiente Costeño 375 ml. Volumen bajo de impactos comparado con el resto del canal. Revisar dimensionamiento del PDV en próximas activaciones.</span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══ CHARTS ═══ -->
+<section class="charts-section" id="ventas">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="eyebrow">Análisis de Ventas y Cobertura</span>
+            <h2 class="sec-h2">Ventas Feria de Montería</h2>
+            <p class="sec-lead">Desglose por producto, PDV, evolución diaria y métricas de cobertura del consumidor.</p>
+        </div>
+        <div class="tl-grid" style="margin-bottom:40px;">
+            <div class="chart-wrap">
+                <div class="chart-title">Ventas por PDV (unidades)</div>
+                <div class="chart-sub">Acumulado 4 días · Feria de Montería</div>
+                <canvas id="chartPDV" height="260"></canvas>
+            </div>
+            <div class="chart-wrap">
+                <div class="chart-title">Evolución diaria de ventas</div>
+                <div class="chart-sub">Unidades vendidas por día</div>
+                <canvas id="chartDia" height="260"></canvas>
+            </div>
+        </div>
+        <div class="tl-grid">
+            <div class="chart-wrap">
+                <div class="chart-title">Top productos por unidades</div>
+                <div class="chart-sub">Portafolio MEICO · Aguardiente Costeño y Vinos</div>
+                <canvas id="chartProd" height="280"></canvas>
+            </div>
+            <div class="chart-wrap">
+                <div class="chart-title">Impactos vs Degustaciones por PDV</div>
+                <div class="chart-sub">Cobertura del consumidor por punto</div>
+                <canvas id="chartValor" height="280"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ TABLA RESUMEN ═══ -->
+<section class="table-section">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="eyebrow">Tabla Resumen</span>
+            <h2 class="sec-h2">Ventas por PDV y Día</h2>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PDV</th>
+                        <th>11 Jun</th>
+                        <th>12 Jun</th>
+                        <th>13 Jun</th>
+                        <th>14 Jun</th>
+                        <th>Total Uds</th>
+                        <th>Impactos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Bevgo Places</td><td class="td-num">2</td><td class="td-num">19</td><td class="td-num">1</td><td class="td-num">11</td><td class="td-num">33</td><td class="td-num">80</td></tr>
+                    <tr><td>SAO 310 Buenavista</td><td class="td-num">1</td><td class="td-num">6</td><td class="td-num">5</td><td class="td-num">8</td><td class="td-num">20</td><td class="td-num">100</td></tr>
+                    <tr><td>Éxito Norte Montería</td><td class="td-num">—</td><td class="td-num">8</td><td class="td-num">2</td><td class="td-num">9</td><td class="td-num">19</td><td class="td-num">154</td></tr>
+                    <tr><td>SAO Circunvalar</td><td class="td-num">—</td><td class="td-num">—</td><td class="td-num">—</td><td class="td-num">4</td><td class="td-num">4</td><td class="td-num">48</td></tr>
+                    <tr><td>Bevgo Castellana</td><td class="td-num">—</td><td class="td-num">—</td><td class="td-num">1</td><td class="td-num">—</td><td class="td-num">1</td><td class="td-num">23</td></tr>
+                    <tr><td>Éxito Alameda del Sinú</td><td class="td-num">—</td><td class="td-num">1</td><td class="td-num">—</td><td class="td-num">—</td><td class="td-num">1</td><td class="td-num">70</td></tr>
+                </tbody>
+                <tfoot>
+                    <tr class="tfoot-row"><td>TOTAL</td><td class="td-num">3</td><td class="td-num">34</td><td class="td-num">9</td><td class="td-num">32</td><td class="td-num">78</td><td class="td-num">475</td></tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ PORTAFOLIO MEICO ═══ -->
+<section class="premios-section">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="eyebrow">Portafolio MEICO</span>
+            <h2 class="sec-h2">Productos Activados<br>Feria de Montería</h2>
+            <p class="sec-lead">78 unidades vendidas distribuidas en 9 referencias del portafolio Aguardiente Costeño y Vinos durante la activación.</p>
+        </div>
+        <div class="prod-grid">
+            <div class="prod-card">
+                <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8v3l-2 2v5l3 3v7H7v-7l3-3V7L8 5V2z"/></svg></div>
+                <div class="prod-name">Moelia Rose</div>
+                <div class="prod-qty">20</div>
+                <div class="prod-qty-lab">unidades · 25.6% del total</div>
+            </div>
+            <div class="prod-card">
+                <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v4l-3 3v5l3 4v4H6v-4l3-4V9L6 6V2z"/><circle cx="12" cy="15" r="1.5"/></svg></div>
+                <div class="prod-name">Mucho Más</div>
+                <div class="prod-qty">20</div>
+                <div class="prod-qty-lab">unidades · 25.6% del total</div>
+            </div>
+            <div class="prod-card">
+                <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v3l-1.5 2v3l2 2v10H8.5V12l2-2V7L9 5V2z"/></svg></div>
+                <div class="prod-name">Aguardiente Costeño 375 ml</div>
+                <div class="prod-qty">17</div>
+                <div class="prod-qty-lab">unidades · 21.8% del total</div>
+            </div>
+            <div class="prod-card">
+                <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8v3l-2 2v5l3 3v7H7v-7l3-3V7L8 5V2z"/><path d="M9 17h6"/></svg></div>
+                <div class="prod-name">Moelia Brut</div>
+                <div class="prod-qty">6</div>
+                <div class="prod-qty-lab">unidades · 7.7% del total</div>
+            </div>
+            <div class="prod-card">
+                <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v3l-1.5 2v3l2 2v10H8.5V12l2-2V7L9 5V2z"/></svg></div>
+                <div class="prod-name">Aguardiente Costeño 750 ml</div>
+                <div class="prod-qty">5</div>
+                <div class="prod-qty-lab">unidades · 6.4% del total</div>
+            </div>
+            <div class="prod-card">
+                <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8v3l-2 2v5l3 3v7H7v-7l3-3V7L8 5V2z"/></svg></div>
+                <div class="prod-name">Terra Vega Merlot</div>
+                <div class="prod-qty">5</div>
+                <div class="prod-qty-lab">unidades · 6.4% del total</div>
+            </div>
+            <div class="prod-card">
+                <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8v3l-2 2v5l3 3v7H7v-7l3-3V7L8 5V2z"/></svg></div>
+                <div class="prod-name">Lambrusco Botticello Rose</div>
+                <div class="prod-qty">3</div>
+                <div class="prod-qty-lab">unidades · 3.8% del total</div>
+            </div>
+            <div class="prod-card">
+                <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8v3l-2 2v5l3 3v7H7v-7l3-3V7L8 5V2z"/></svg></div>
+                <div class="prod-name">Doña Paula Carmenere</div>
+                <div class="prod-qty">1</div>
+                <div class="prod-qty-lab">unidades · 1.3% del total</div>
+            </div>
+            <div class="prod-card">
+                <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8v3l-2 2v5l3 3v7H7v-7l3-3V7L8 5V2z"/></svg></div>
+                <div class="prod-name">Lambrusco Botticello Blanco</div>
+                <div class="prod-qty">1</div>
+                <div class="prod-qty-lab">unidades · 1.3% del total</div>
+            </div>
+        </div>
+
+        <!-- Métricas de cobertura -->
+        <div style="margin-top:60px;">
+            <div class="sec-head" style="padding-bottom:24px;">
+                <span class="eyebrow">Cobertura del Consumidor</span>
+                <h2 class="sec-h2" style="font-size:2.2rem;">Métricas de Activación</h2>
+                <p class="sec-lead">Impactos, degustaciones y obsequios entregados durante 4 días de operación.</p>
+            </div>
+            <div class="prod-grid">
+                <div class="prod-card" style="border-top:3px solid var(--red);">
+                    <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--blush);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><i class="fas fa-bullseye" style="font-size:1.4rem;"></i></div>
+                    <div class="prod-name">Impactos al Consumidor</div>
+                    <div class="prod-qty">475</div>
+                    <div class="prod-qty-lab">Personas alcanzadas · 6 PDV</div>
+                </div>
+                <div class="prod-card" style="border-top:3px solid var(--red);">
+                    <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--blush);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><i class="fas fa-wine-glass-alt" style="font-size:1.4rem;"></i></div>
+                    <div class="prod-name">Degustaciones Entregadas</div>
+                    <div class="prod-qty">323</div>
+                    <div class="prod-qty-lab">68% de impactos convertidos</div>
+                </div>
+                <div class="prod-card" style="border-top:3px solid var(--red);">
+                    <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--blush);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><i class="fas fa-gift" style="font-size:1.4rem;"></i></div>
+                    <div class="prod-name">Obsequios Entregados</div>
+                    <div class="prod-qty">83</div>
+                    <div class="prod-qty-lab">17.5% sobre impactos totales</div>
+                </div>
+                <div class="prod-card" style="border-top:3px solid var(--red);">
+                    <div class="prod-icon" style="width:56px;height:56px;border-radius:12px;background:var(--blush);display:flex;align-items:center;justify-content:center;color:var(--red);margin:0 auto 12px;"><i class="fas fa-comments" style="font-size:1.4rem;"></i></div>
+                    <div class="prod-name">Encuestas Voz Consumidor</div>
+                    <div class="prod-qty">126</div>
+                    <div class="prod-qty-lab">51 Costeño · 75 Vinos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ VOZ DEL CONSUMIDOR ═══ -->
+<section class="ins-section" id="voz" style="background:var(--bg);">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="eyebrow">Voz del Consumidor</span>
+            <h2 class="sec-h2">Hallazgos de las Encuestas<br>de Campo</h2>
+            <p class="sec-lead">126 encuestas levantadas en el piso de venta durante la activación: 51 sobre Aguardiente Costeño y 75 sobre el portafolio de vinos MEICO.</p>
+        </div>
+
+        <div class="ins-grid" style="margin-bottom:48px;">
+            <div class="ins-card">
+                <div class="ins-icon"><i class="fas fa-wine-bottle"></i></div>
+                <h4>Costeño: Conocimiento Sólido en Montería</h4>
+                <p>De 51 encuestados sobre Aguardiente Costeño, <strong>62.7% ya lo había probado</strong> antes de la activación. La marca tiene reconocimiento previo en Córdoba, lo que facilita la activación en piso y reduce el costo de adquisición del cliente nuevo.</p>
+                <span class="ins-pct">62.7%</span>
+                <span class="ins-pct-lab">Ya conocía Aguardiente Costeño</span>
+            </div>
+            <div class="ins-card">
+                <div class="ins-icon"><i class="fas fa-trophy"></i></div>
+                <h4>Costeño Percibido Mejor que la Competencia</h4>
+                <p>Entre los 44 encuestados que comparten experiencia comparativa, <strong>el 47.7% considera que Costeño es MEJOR</strong> que otros aguardientes, frente a un 34.1% que lo ve igual y solo 18.2% que lo califica como inferior. Una percepción muy favorable que respalda la apuesta por el producto.</p>
+                <span class="ins-pct">47.7%</span>
+                <span class="ins-pct-lab">Lo considera MEJOR que la competencia</span>
+            </div>
+            <div class="ins-card">
+                <div class="ins-icon"><i class="fas fa-thumbs-up"></i></div>
+                <h4>Alta Intención de Recomendación</h4>
+                <p>El <strong>68.6% de los encuestados Costeño recomendaría la marca</strong> a amigos y familiares (35 de 51). La experiencia de degustación en piso generó embajadores espontáneos que pueden ser activados en redes sociales y voz a voz orgánico.</p>
+                <span class="ins-pct">68.6%</span>
+                <span class="ins-pct-lab">Recomendaría Costeño</span>
+            </div>
+        </div>
+
+        <div class="ins-grid">
+            <div class="ins-card">
+                <div class="ins-icon"><i class="fas fa-star"></i></div>
+                <h4>Moelia: Marca #1 en Preferencia de Vinos</h4>
+                <p>De 75 encuestados sobre vinos, <strong>Moelia fue la marca más mencionada como preferida</strong> con 24 menciones (32%), superando a Terra Vega (8), Doña Paula (3) y Nuit Dorée (2). La marca tiene tracción real en el segmento joven adulto cordobés.</p>
+                <span class="ins-pct">32%</span>
+                <span class="ins-pct-lab">Moelia como marca preferida</span>
+            </div>
+            <div class="ins-card">
+                <div class="ins-icon"><i class="fas fa-shopping-cart"></i></div>
+                <h4>Supermercado: Canal Dominante de Compra</h4>
+                <p>El <strong>62.7% compra vino en supermercado</strong>, seguido de tienda especializada (16%) y restaurante-bar (13.3%). Esto valida la estrategia de activación en Éxito, SAO y Bevgo como puntos críticos para mover volumen de vinos del portafolio MEICO.</p>
+                <span class="ins-pct">62.7%</span>
+                <span class="ins-pct-lab">Compra vino en supermercado</span>
+            </div>
+            <div class="ins-card">
+                <div class="ins-icon"><i class="fas fa-user-friends"></i></div>
+                <h4>Consumidor Joven 25-34 Años Lidera</h4>
+                <p>El <strong>37.3% del consumidor de vino tiene entre 25 y 34 años</strong>, seguido por menores de 25 años (21.3%). Sumados, el segmento joven adulto representa el 58.6% del cliente activado. La comunicación de Moelia (rosado, espumoso, brut) está bien alineada con este perfil.</p>
+                <span class="ins-pct">58.6%</span>
+                <span class="ins-pct-lab">Consumidor entre 18 y 34 años</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ PROMOTORAS ═══ -->
+<section class="fm-section">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="eyebrow">Equipo de Campo</span>
+            <h2 class="sec-h2">Promotoras Activas<br>Feria de Montería</h2>
+            <p class="sec-lead">Equipo de promotoras profesionales que ejecutaron la activación en piso durante los 4 días de operación.</p>
+        </div>
+        <div class="fm-grid">
+            <div class="fm-card">
+                <div class="fm-avatar"><i class="fas fa-user"></i></div>
+                <div class="fm-name">Erika Patricia Paez Hernández</div>
+                <div class="fm-pdv">BEVGO PLACES</div>
+                <div class="fm-stat"><div class="fm-stat-val">33</div><div class="fm-stat-lab">Unidades</div></div>
+            </div>
+            <div class="fm-card">
+                <div class="fm-avatar"><i class="fas fa-user"></i></div>
+                <div class="fm-name">Paola Mass</div>
+                <div class="fm-pdv">SAO 310 BUENAVISTA</div>
+                <div class="fm-stat"><div class="fm-stat-val">20</div><div class="fm-stat-lab">Unidades</div></div>
+            </div>
+            <div class="fm-card">
+                <div class="fm-avatar"><i class="fas fa-user"></i></div>
+                <div class="fm-name">Karen Scith Calderin González</div>
+                <div class="fm-pdv">ÉXITO ALAMEDA DEL SINÚ</div>
+                <div class="fm-stat"><div class="fm-stat-val">1</div><div class="fm-stat-lab">Unidades</div></div>
+            </div>
+            <div class="fm-card">
+                <div class="fm-avatar"><i class="fas fa-user"></i></div>
+                <div class="fm-name">Promotora Asignada</div>
+                <div class="fm-pdv">ÉXITO NORTE MONTERÍA</div>
+                <div class="fm-stat"><div class="fm-stat-val">19</div><div class="fm-stat-lab">Unidades</div></div>
+            </div>
+            <div class="fm-card">
+                <div class="fm-avatar"><i class="fas fa-user"></i></div>
+                <div class="fm-name">Promotora Asignada</div>
+                <div class="fm-pdv">SAO CIRCUNVALAR</div>
+                <div class="fm-stat"><div class="fm-stat-val">4</div><div class="fm-stat-lab">Unidades</div></div>
+            </div>
+            <div class="fm-card">
+                <div class="fm-avatar"><i class="fas fa-user"></i></div>
+                <div class="fm-name">Promotora Asignada</div>
+                <div class="fm-pdv">BEVGO CASTELLANA</div>
+                <div class="fm-stat"><div class="fm-stat-val">1</div><div class="fm-stat-lab">Unidades</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gal-section" id="galeria">
+    <div class="gal-inner">
+        <div class="sec-head" style="padding-top:0;">
+            <span class="eyebrow">Registro Visual</span>
+            <h2 class="sec-h2">Galería Fotográfica</h2>
+            <p class="sec-lead">Feria de Montería 2026 &middot; Activación Comercial MEICO</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:4px;">
+            <p class="gal-meta" id="galMeta"></p>
+            <a href="https://drive.google.com/drive/folders/1CvGws8cbhndyLDrMgOIQZbbW4Oes5LsN?usp=sharing" target="_blank" rel="noopener" class="gal-drive-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                Ver en Google Drive
+            </a>
+        </div>
+        <div class="gal-hero" id="galHero">
+            <div class="gal-hero-bg" id="galHeroBg"></div>
+            <div class="gal-spinner" id="galSpin"></div>
+            <img id="galMain" src="" alt="" style="opacity:0;">
+            <div class="gal-hero-counter" id="galCounter"></div>
+            <div class="gal-hero-caption" id="galCaption"></div>
+            <button class="gal-hero-nav gal-prev" id="galPrev">&#8249;</button>
+            <button class="gal-hero-nav gal-next" id="galNext">&#8250;</button>
+        </div>
+        <div class="gal-strip" id="galStrip"></div>
+    </div>
+</section>
+
+<div class="galb" id="galb">
+    <button class="galb-close" id="galbClose">&times;</button>
+    <button class="galb-nav galb-prev" id="galbPrev">&#8249;</button>
+    <button class="galb-nav galb-next" id="galbNext">&#8250;</button>
+    <img class="galb-img" id="galbImg" src="" alt="" style="opacity:0;">
+    <div class="galb-info">
+        <div class="galb-cap" id="galbCap"></div>
+        <div class="galb-cnt" id="galbCnt"></div>
+        <a class="galb-link" id="galbLink" href="#" target="_blank" rel="noopener">Ver original en Drive</a>
+    </div>
+</div>
+
+
+<!-- ═══ INSIGHTS ═══ -->
+<section class="ins-section" id="insights">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="eyebrow">Inteligencia de Mercado</span>
+            <h2 class="sec-h2">Insights Estratégicos<br>Feria de Montería</h2>
+            <p class="sec-lead">Hallazgos clave de la operación comercial durante la Feria de Montería 2026.</p>
+        </div>
+        <div class="ins-grid">
+            <div class="ins-card">
+                <div class="ins-icon"><i class="fas fa-crown"></i></div>
+                <h4>Moelia y Mucho Más Dominan el Mix de Ventas</h4>
+                <p>Moelia Rose (20 uds) y Mucho Más (20 uds) empataron como los productos más vendidos del portafolio, representando juntos el <strong>51.2% del volumen total</strong>. La preferencia por vinos rosados y espumosos en el consumidor cordobés se confirma con datos concretos.</p>
+                <span class="ins-pct">51.2%</span>
+                <span class="ins-pct-lab">del volumen · Moelia Rose + Mucho Más</span>
+            </div>
+            <div class="ins-card">
+                <div class="ins-icon"><i class="fas fa-chart-line"></i></div>
+                <h4>Día 12 y 14 de Junio Concentran las Ventas</h4>
+                <p>Los días jueves 12 (34 uds) y sábado 14 (32 uds) acumulan el <strong>84.6% del volumen total</strong> de la activación. El patrón muestra que el consumidor de feria activa la compra en los días centrales del evento, no en la apertura ni en jornadas intermedias.</p>
+                <span class="ins-pct">84.6%</span>
+                <span class="ins-pct-lab">Ventas concentradas en 2 días pico</span>
+            </div>
+            <div class="ins-card">
+                <div class="ins-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h4>Bevgo Places Lidera el Canal</h4>
+                <p>Un solo PDV — Bevgo Places — representó el <strong>42.3% del volumen total</strong> de la activación con 33 unidades. Demuestra que la concentración de recursos (promotora experta + mix correcto + ubicación premium) genera retornos exponenciales sobre la inversión.</p>
+                <span class="ins-pct">42.3%</span>
+                <span class="ins-pct-lab">del volumen · Bevgo Places</span>
+            </div>
+            <div class="ins-card">
+                <div class="ins-icon"><i class="fas fa-wine-glass-alt"></i></div>
+                <h4>Conversión Degustación → Venta del 24%</h4>
+                <p>De 323 degustaciones entregadas se generaron 78 ventas, lo que representa una <strong>tasa de conversión del 24.1%</strong>. Esta es una métrica saludable para una activación de portafolio multimarca, considerando que el consumidor compara entre múltiples referencias antes de decidir.</p>
+                <span class="ins-pct">24.1%</span>
+                <span class="ins-pct-lab">Conversión muestra → venta</span>
+            </div>
+            <div class="ins-card">
+                <div class="ins-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <h4>Brecha entre Cobertura y Conversión en Éxito Alameda</h4>
+                <p>Éxito Alameda del Sinú generó <strong>70 impactos y 50 degustaciones pero solo 1 venta</strong>. La promotora ejecutó bien la conversación inicial, pero el cierre de venta no se concretó. Punto de mejora prioritario: reforzar técnicas de cierre y disponibilidad de stock visible.</p>
+                <span class="ins-pct">1.4%</span>
+                <span class="ins-pct-lab">Conversión en Éxito Alameda · vs 41% canal</span>
+            </div>
+            <div class="ins-card">
+                <div class="ins-icon"><i class="fas fa-heart"></i></div>
+                <h4>Moelia es la Marca Preferida del Cordobés</h4>
+                <p>En las 75 encuestas de vinos, <strong>Moelia fue mencionada como marca preferida por el 32% del público</strong>, más que cualquier competidor. La marca tiene tracción real en Montería y debe priorizarse en futuras activaciones del portafolio MEICO en la región.</p>
+                <span class="ins-pct">32%</span>
+                <span class="ins-pct-lab">Moelia como marca #1 preferida</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ RECOMENDACIONES ═══ -->
+<section class="reco-section" id="recomendaciones">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="eyebrow">Plan de Acción</span>
+            <h2 class="sec-h2">Recomendaciones<br>Estratégicas</h2>
+            <p class="sec-lead">Acciones concretas ejecutables dentro de los parámetros operativos actuales de la activación MEICO.</p>
+        </div>
+        <div class="reco-grid">
+            <div class="reco-card">
+                <div class="reco-num">01</div>
+                <h4>Priorizar Bevgo Places y SAO 310 Buenavista en Próximas Activaciones</h4>
+                <p>Estos dos PDVs juntos generaron el <strong>67.9% del volumen total</strong> (53 unidades). En futuras activaciones de MEICO en Montería, asignar promotoras senior con experiencia en venta consultiva de vinos, garantizar stock visible y abundante de Moelia Rose, Moelia Brut y Mucho Más, y reforzar material POP en estos puntos desde el día 1.</p>
+                <span class="reco-tag">PDV Strategy</span>
+            </div>
+            <div class="reco-card">
+                <div class="reco-num">02</div>
+                <h4>Reforzar Capacitación en Cierre de Venta para Éxito Alameda</h4>
+                <p>Éxito Alameda del Sinú generó 70 impactos y 50 degustaciones pero solo 1 venta. La ejecución de degustación es buena, pero falla el cierre. Implementar coaching de 1 hora con la promotora Karen Calderin antes de la próxima activación: argumentos de cierre, manejo de objeciones de precio y técnicas de upselling de Moelia Brut.</p>
+                <span class="reco-tag">Capacitación</span>
+            </div>
+            <div class="reco-card">
+                <div class="reco-num">03</div>
+                <h4>Activar Todos los PDVs desde el Día 1 de Operación</h4>
+                <p>SAO Circunvalar solo operó el 14 de junio (4 ventas en 1 día). Bevgo Castellana operó parcialmente (2 días, 1 venta). En la próxima edición, activar los 6 PDVs desde el 11 de junio garantizaría capturar la demanda del jueves de feria, que es el día pico (34 unidades). Potencial estimado: +12 a +18 unidades adicionales.</p>
+                <span class="reco-tag">Cobertura</span>
+            </div>
+            <div class="reco-card">
+                <div class="reco-num">04</div>
+                <h4>Reforzar Stock de Moelia Rose y Mucho Más en Días Pico</h4>
+                <p>Los días 12 y 14 de junio concentran el 84.6% de las ventas. Moelia Rose y Mucho Más empataron como los productos más vendidos (20 unidades cada uno). Coordinar con cada cadena (Éxito, SAO, Bevgo) un <strong>refuerzo de stock del 40%</strong> para los días 2 y 4 de la feria, evitando quiebres en piso durante los picos de demanda.</p>
+                <span class="reco-tag">Logística</span>
+            </div>
+            <div class="reco-card">
+                <div class="reco-num">05</div>
+                <h4>Activar Embajadores con el 68.6% que Recomendaría Costeño</h4>
+                <p>De 51 encuestados Costeño, 35 (68.6%) recomendaría la marca. Implementar un mecanismo en la próxima activación para <strong>capturar contactos (Instagram, WhatsApp)</strong> y activar un programa de embajadores cordobeses que pueda compartir experiencias en redes sociales antes y durante la próxima Feria de Montería.</p>
+                <span class="reco-tag">Marketing</span>
+            </div>
+            <div class="reco-card">
+                <div class="reco-num">06</div>
+                <h4>Capitalizar Moelia como Marca #1 en Comunicación Local</h4>
+                <p>Moelia fue mencionada como marca preferida por el 32% del público encuestado, más que cualquier competidor. Capitalizar este liderazgo con material POP de Moelia en los 6 PDVs ("La marca preferida en Montería"), pieza específica para redes sociales locales y refuerzo del posicionamiento del segmento 25-34 años que representa el 37.3% del consumidor.</p>
+                <span class="reco-tag">Marca</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer style="background:#0a0a0a; padding:28px 24px; text-align:center; border-top:2px solid #C62828;">
+    <p style="color:rgba(255,255,255,0.5); font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin:0; line-height:1.7;">
+        MEICO &nbsp;&middot;&nbsp; Feria de Monter&iacute;a 2026 &nbsp;&middot;&nbsp; Monter&iacute;a, C&oacute;rdoba &nbsp;&middot;&nbsp; Confidencial
+    </p>
+</footer>
+
+<script>
+    /* ═══ CHARTS ═══ */
+    const R = '#C62828', RB = '#EF5350', VINO = '#4A0E0E';
+    const font = 'Barlow Condensed';
+
+    // Chart PDV Unidades
+    new Chart(document.getElementById('chartPDV'), {
+        type: 'bar',
+        data: {
+            labels: ['Bevgo Places','SAO 310','Éxito Norte','SAO Circunv.','Bevgo Cast.','Éxito Alameda'],
+            datasets: [{
+                label: 'Unidades',
+                data: [33,20,19,4,1,1],
+                backgroundColor: [VINO,R,R,RB,'#EF9A9A','#EF9A9A'],
+                borderRadius: 8
+            }]
+        },
+        options: { responsive:true, plugins:{ legend:{display:false} }, scales:{ y:{ beginAtZero:true, grid:{color:'rgba(0,0,0,0.05)'} }, x:{ ticks:{font:{family:font,weight:'700',size:11} } } } }
+    });
+
+    // Chart Evolución diaria
+    new Chart(document.getElementById('chartDia'), {
+        type: 'line',
+        data: {
+            labels: ['11 Jun','12 Jun','13 Jun','14 Jun'],
+            datasets: [{
+                label: 'Unidades vendidas',
+                data: [3,34,9,32],
+                borderColor: R, backgroundColor: 'rgba(198,40,40,0.12)',
+                tension: 0.4, fill: true, pointBackgroundColor: R,
+                pointRadius: 8, pointHoverRadius: 11, borderWidth: 3
+            }]
+        },
+        options: { responsive:true, plugins:{ legend:{display:false} }, scales:{ y:{ beginAtZero:true, grid:{color:'rgba(0,0,0,0.05)'} }, x:{ grid:{display:false} } } }
+    });
+
+    // Chart Top Productos
+    new Chart(document.getElementById('chartProd'), {
+        type: 'bar',
+        data: {
+            labels: ['Moelia Rose','Mucho Más','Costeño 375ml','Moelia Brut','Costeño 750ml','Terra Vega Merlot','Lambrusco Bottic. Rose','Doña Paula Carm.','Lambrusco Bottic. Blanco'],
+            datasets: [{
+                label: 'Unidades',
+                data: [20,20,17,6,5,5,3,1,1],
+                backgroundColor: [VINO,VINO,R,R,RB,RB,'#EF9A9A','#FFCDD2','#FFCDD2'],
+                borderRadius: 6
+            }]
+        },
+        options: { indexAxis:'y', responsive:true, plugins:{ legend:{display:false} }, scales:{ x:{ beginAtZero:true, grid:{color:'rgba(0,0,0,0.05)'} }, y:{ ticks:{font:{family:font,size:10,weight:'700'} } } } }
+    });
+
+    // Chart Impactos vs Degustaciones por PDV
+    new Chart(document.getElementById('chartValor'), {
+        type: 'bar',
+        data: {
+            labels: ['Éxito Norte','SAO 310','Bevgo Places','Éxito Alameda','SAO Circunv.','Bevgo Cast.'],
+            datasets: [
+                {
+                    label: 'Impactos',
+                    data: [154,100,80,70,48,23],
+                    backgroundColor: VINO,
+                    borderRadius: 6
+                },
+                {
+                    label: 'Degustaciones',
+                    data: [125,40,62,50,38,8],
+                    backgroundColor: RB,
+                    borderRadius: 6
+                }
+            ]
+        },
+        options: { responsive:true, plugins:{ legend:{ position:'bottom', labels:{ font:{family:font,size:11,weight:'700'}, boxWidth:14 } } }, scales:{ y:{ beginAtZero:true, grid:{color:'rgba(0,0,0,0.05)'} }, x:{ ticks:{font:{family:font,weight:'700',size:10} } } } }
+    });
+
+        /* GALERIA CARRUSEL */
+    var GP = [{"id": "1WSFlbFLiaVq8SDQYcGjQJBHQbjydMT4I", "label": "Actividad Comercial"}, {"id": "1zomNDnmKiN3sPdnpnzdSD4_O6QJ-kaiY", "label": "Actividad Comercial"}, {"id": "1WLBvzTCvxS6V8X2_jwyPcjJmjsyqCue3", "label": "Actividad Comercial"}, {"id": "1t9xNWyIspnmP_xvE8NwPkNfwsgE6nlDx", "label": "Actividad Comercial"}, {"id": "1llG3iQ1iEilmFqvsEWPgLTu0tCi2G-BI", "label": "Actividad Comercial"}, {"id": "1NKwRGrmjzbI7tkIDVCBz0Pr2e6jZ6shJ", "label": "Actividad Comercial"}, {"id": "1tdtCZ1q_JiRgJldpP4gOchEkWWsjOiHG", "label": "Actividad Comercial"}, {"id": "1-lhWafeSpcJ8KgAKGSAH3GdeGvQFFPfo", "label": "Actividad Comercial"}, {"id": "17E9389rAT51U65MzqXL4Ctz_ZgfyHpvj", "label": "Actividad Comercial"}, {"id": "1e109eq9GXwJuoNp6v5kN0NMa3ZJKcaFB", "label": "Actividad Comercial"}, {"id": "1dSIojfqosxkRd2-30oD5Tc2t0lOuLAPb", "label": "Actividad Comercial"}, {"id": "14DuEIFuint21QxAKql6JAY1uuRqLFtdQ", "label": "Actividad Comercial"}, {"id": "11I6Oj6DnfD5I8LEQy9jAUh1G8fNkJoeA", "label": "Actividad Comercial"}, {"id": "17aVcbe60fTG9Rt6w-hTIJzVyNyDajE2-", "label": "Actividad Comercial"}, {"id": "1gW2y9B8OSDJOXxxKCPUpzD1Del2YugLI", "label": "Actividad Comercial"}, {"id": "1zWK_HR7F11TRoswr4NVoP1393Piw0mC3", "label": "Actividad Comercial"}, {"id": "19V4YCmcoVVKA1OkdRyA0MeL72t8qM1dl", "label": "Actividad Comercial"}, {"id": "1cWt-Lx41E8WvPQPTJGv7eXYAWSs36dVL", "label": "Actividad Comercial"}, {"id": "1EnD2iGYGzviDyPFKqQvV-6-fJvcjSHZX", "label": "Actividad Comercial"}, {"id": "1S_4p_imfWEqIDuRLG_q3FBiQkwrFR70w", "label": "Actividad Comercial"}, {"id": "1waAxNze7qeYma-LlyESu2xd2kb0dB-8e", "label": "Actividad Comercial"}, {"id": "1AqUlgC4YeEoaKngGSmDn8cKCQrT4cBgs", "label": "Actividad Comercial"}, {"id": "1DkLd6sQZ1udeE7IOK9PQGyL51yql4Dbi", "label": "Actividad Comercial"}, {"id": "190enhbKIPvFVgcL3zOaJsMct1mhVftwV", "label": "Actividad Comercial"}, {"id": "1Iz0tpaYTALX0f8DPiGqSr8A5eQwobDFP", "label": "Actividad Comercial"}, {"id": "1LRy2u3BWV0iPpcYSrPjSB48nOqp2XMQC", "label": "Actividad Comercial"}, {"id": "1Eag69W-7lIheFO9y5ebpOlHuoh2G2opr", "label": "Actividad Comercial"}, {"id": "1LMpuqWCPJE-EBTd9EcdB7Ie73t1XuS9f", "label": "Actividad Comercial"}, {"id": "1aUfgebirZlEjv5jyOE28HlCSGd_fEc2o", "label": "Actividad Comercial"}, {"id": "1qhI-klDHs0AuQi6Sj0hoxXW14WNRv8hn", "label": "Actividad Comercial"}, {"id": "1BCCeDQd5BVhovTqX3E-O03j2HnuRVzyD", "label": "Actividad Comercial"}, {"id": "1SGu3Mt7CZq6EZVrRuzgGoNO4ujRdkZS-", "label": "Actividad Comercial"}, {"id": "1I60ED_cuIKs0IBM86W5stfz9IZYK6Im1", "label": "Actividad Comercial"}, {"id": "11sMJNtGw1JSJVVI1-PPphKt5Y3bkrVdd", "label": "Actividad Comercial"}, {"id": "1Px8iJ7B1NOEwstHKctt_lvSOmNLwOzPR", "label": "Actividad Comercial"}];
+    var GI = 0;
+    var galReady = false;
+    var galMain  = document.getElementById("galMain");
+    var galHeroBg= document.getElementById("galHeroBg");
+    var galSpin  = document.getElementById("galSpin");
+    var galCap   = document.getElementById("galCaption");
+    var galCnt   = document.getElementById("galCounter");
+    var galStrip = document.getElementById("galStrip");
+    var galMeta  = document.getElementById("galMeta");
+    if(galMeta) galMeta.textContent = GP.length + " fotografias";
+    GP.forEach(function(p,i){
+        var t = document.createElement("div");
+        t.className = "gal-thumb" + (i===0?" active":"");
+        t.innerHTML = '<img src="https://drive.google.com/thumbnail?id=' + p.id + '&sz=w200" loading="lazy" alt="' + p.label + '">'; 
+        t.addEventListener("click",(function(x){return function(){galShow(x);};})(i));
+        galStrip.appendChild(t);
+    });
+    function galShow(i){
+        GI=i; var p=GP[i];
+        galMain.style.opacity="0"; galSpin.style.display="block";
+        var src = "https://drive.google.com/thumbnail?id="+p.id+"&sz=w1200";
+        galMain.onload=function(){galMain.style.opacity="1";galSpin.style.display="none";};
+        galMain.src=src;
+        if(galHeroBg) galHeroBg.style.backgroundImage = 'url("'+src+'")';
+        galCap.textContent=p.label;
+        galCnt.textContent=(i+1)+" / "+GP.length;
+        document.querySelectorAll(".gal-thumb").forEach(function(t,idx){t.classList.toggle("active",idx===i);});
+        var th=galStrip.querySelectorAll(".gal-thumb");
+        if(galReady && th[i]) th[i].scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
+    }
+    galShow(0);
+    galReady = true;
+    document.getElementById("galPrev").addEventListener("click",function(){galShow((GI-1+GP.length)%GP.length);});
+    document.getElementById("galNext").addEventListener("click",function(){galShow((GI+1)%GP.length);});
+    galMain.style.cursor="zoom-in";
+    galMain.addEventListener("click",function(){galbOpen(GI);});
+    var GALB=document.getElementById("galb"),GALBIMG=document.getElementById("galbImg");
+    var GALBCAP=document.getElementById("galbCap"),GALBCNT=document.getElementById("galbCnt"),GALBLINK=document.getElementById("galbLink");
+    var GALBI=0;
+    function galbOpen(i){
+        GALBI=i; var p=GP[i];
+        GALBIMG.style.opacity="0";
+        GALBIMG.onload=function(){GALBIMG.style.opacity="1";};
+        GALBIMG.src="https://drive.google.com/thumbnail?id="+p.id+"&sz=w1600";
+        GALBCAP.textContent=p.label;
+        GALBCNT.textContent=(i+1)+" / "+GP.length;
+        GALBLINK.href="https://drive.google.com/file/d/"+p.id+"/view";
+        GALB.classList.add("open");
+        document.body.style.overflow="hidden";
+    }
+    function galbClose(){GALB.classList.remove("open");document.body.style.overflow="";}
+    document.getElementById("galbClose").addEventListener("click",galbClose);
+    document.getElementById("galbPrev").addEventListener("click",function(){galbOpen((GALBI-1+GP.length)%GP.length);});
+    document.getElementById("galbNext").addEventListener("click",function(){galbOpen((GALBI+1)%GP.length);});
+    GALB.addEventListener("click",function(e){if(e.target===GALB)galbClose();});
+    document.addEventListener("keydown",function(e){
+        if(GALB.classList.contains("open")){
+            if(e.key==="ArrowLeft") galbOpen((GALBI-1+GP.length)%GP.length);
+            if(e.key==="ArrowRight") galbOpen((GALBI+1)%GP.length);
+            if(e.key==="Escape") galbClose(); return;
+        }
+        if(e.key==="ArrowLeft") galShow((GI-1+GP.length)%GP.length);
+        if(e.key==="ArrowRight") galShow((GI+1)%GP.length);
+    });
+
+        /* Scroll spy for pills */
+    const sections = ['resumen','pdv','ventas','galeria','insights'];
+    window.addEventListener('scroll', () => {
+        let cur = '';
+        sections.forEach(id => {
+            const el = document.getElementById(id);
+            if(el && window.scrollY >= el.offsetTop - 120) cur = id;
+        });
+        document.querySelectorAll('.pill').forEach(p => {
+            p.classList.toggle('active', p.getAttribute('href') === '#'+cur);
+        });
+    });
+</script>
+</body>
+</html>
